@@ -22,3 +22,7 @@ jobs:
           OUT=$(bash check.sh X12345678)
           echo "Got: $OUT"
           if [ "$OUT" = "INVALID" ]; then echo "PASS"; else echo "FAIL"; exit 1; fi
+
+          OUT=$(bash check.sh C1234567)
+          echo "Got: $OUT"
+          if [ "$OUT" = "INVALID" ]; then echo "PASS"; else echo "FAIL"; exit 1; fi
