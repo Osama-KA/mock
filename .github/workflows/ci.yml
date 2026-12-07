@@ -2,9 +2,10 @@ name: Student number check
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - '**.sh'
+      - '**.yml'
 
 jobs:
   check-sn:
