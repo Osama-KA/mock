@@ -1,0 +1,24 @@
+name: Student number check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.sh'
+
+jobs:
+  check-sn:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: |
+          OUT=$(bash check.sh C12345678)
+          echo "Got: $OUT"
+          if [ "$OUT" = "VALID" ]; then echo "PASS"; else echo "FAIL"; exit 1; fi
+
+          OUT=$(bash check.sh X12345678)
+          echo "Got: $OUT"
+          if [ "$OUT" = "INVALID" ]; then echo "PASS"; else echo "FAIL"; exit 1; fi
